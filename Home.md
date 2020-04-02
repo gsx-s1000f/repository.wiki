@@ -2,6 +2,6 @@ Welcome to the repository wiki!
 
 いろいろかいていきたい。
 
-[ページリンクを試してみたい](https://github.com/gsx-s1000f/repository/wiki/ページリンクを試してみたい)
+[PowerShell覚書](https://github.com/gsx-s1000f/repository/wiki/PowerShell覚書)
 
-[[ページリンクを試してみたい]]
+[[PowerShell覚書]]
