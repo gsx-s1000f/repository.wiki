@@ -2,6 +2,8 @@ Welcome to the repository wiki!
 
 いろいろかいていきたい。
 
-[PowerShell覚書](https://github.com/gsx-s1000f/repository/wiki/PowerShell覚書)
+### 翻訳
+[DeepL翻訳](https://www.deepl.com/translator)
 
+### メモ
 [[PowerShell覚書]]
