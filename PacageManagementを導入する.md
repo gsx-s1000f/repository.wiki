@@ -190,6 +190,14 @@ Installing package 'vscode'. By Installing you accept licenses for the package(s
 [Y] はい(Y)  [N] いいえ(N)  [S] 中断(S)  [?] ヘルプ (既定値は "Y"):
 ```
 今更引けんのじゃあ。`y`で。
+```PowerShell
+
+Name                           Version          Source           Summary
+----                           -------          ------           -------
+vscode                         v1.43.2          https://www.c...
+```
+インストールが終わった様です。スタートメニューを見たところ、VSCodeが登録されていました。
+
 
 
 ## 参考文献
