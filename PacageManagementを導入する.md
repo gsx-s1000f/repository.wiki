@@ -16,7 +16,7 @@ PS > Set-ExecutionPolicy RemoteSigned -Scope Process
 ここは素直に`y`を入力しましょう。
 
 ### 現状のProviderを確認する。
-まずは現状を確認します。
+まずは繋げられるプロバイダを確認します。
 ```PowerShell
 PS > Find-PackageProvider
 
