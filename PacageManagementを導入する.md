@@ -1,7 +1,7 @@
-## PackageManagementのProviderをインストールする。
+# PackageManagementのProviderをインストールする。
 
-### Windows PowerShell（管理者）起動する。
-### セキュリティポリシーを変更する。
+## Windows PowerShell（管理者）起動する。
+## セキュリティポリシーを変更する。
 まずは「*.ps1」ファイルを実行できる様にセキュリティポリシーを変更しましょう。対象はこのプロセスのみ。
 ```PowerShell
 PS > Get-ExecutionPolicy
@@ -15,7 +15,7 @@ PS > Set-ExecutionPolicy RemoteSigned -Scope Process
 ```
 ここは素直に`y`を入力しましょう。
 
-### Providerをインストールする。
+## Providerをインストールする。
 まずは現状を確認します。
 ```PowerShell
 PS > Find-PackageProvider
