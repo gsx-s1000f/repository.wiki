@@ -145,8 +145,8 @@ vscode                         1.43.2           https://www.c...
 ```
 と検索結果が表示されました。…ChocolateyGetちゃうやん…。
 
-## 使ってみる。
-### アプリケーションのインストール。
+## アプリケーションをインストールする。
+### インストールするアプリを探す。
 それではVisualStudioCodeをインストールしてみましょう。先ほどは
 ```PowerShell
 PS > Find-Package VisualStudioCode                                                                   
@@ -176,8 +176,10 @@ vscode,ChocolateyGet,1.43.2
 ```
 `Cocolatey`で見てみても`choco install vscode`なので間違いないでしょう。（ほんとに？）
 
+### アプリケーションをインストールする。
+目標が定まったのでインストールを実行します。
 ```PowerShell
-PS C:\WINDOWS\system32> Install-Package -ProviderName ChocolateyGet -name vscode                                        
+PS > Install-Package -ProviderName ChocolateyGet -name vscode                                        
 パッケージは、信頼済みとマークされていないパッケージ ソースから取得されています。
 'https://www.chocolatey.org' からソフトウェアをアンインストールしますか?
 [Y] はい(Y)  [A] すべて続行(A)  [N] いいえ(N)  [L] すべて無視(L)  [S] 中断(S)  [?] ヘルプ (既定値は "N"):
@@ -189,7 +191,7 @@ Installing package 'vscode'. By Installing you accept licenses for the package(s
 'chocolateyInstall.ps1'.
 [Y] はい(Y)  [N] いいえ(N)  [S] 中断(S)  [?] ヘルプ (既定値は "Y"):
 ```
-今更引けんのじゃあ。`y`で。
+今更後には引けません。`y`で。
 ```PowerShell
 
 Name                           Version          Source           Summary
@@ -208,4 +210,5 @@ vscode                         v1.43.2          https://www.c...
 * [Windows10 PackageManagementの導入](https://qiita.com/icbmuma/items/ceb55a497efd934bab38)
 * [PackageManagement に挑戦その２](https://hutoncallsme.azurewebsites.net/post/packagemanagement1)
 * [PowerShellのPackageManagementでChocolateyGetを使う](https://stuncloud.wordpress.com/2017/09/11/powershellget/)
+* [Memo/Windows/PackageManagement](https://dexlab.net/pukiwiki/index.php?Memo/Windows/PackageManagement)
 
