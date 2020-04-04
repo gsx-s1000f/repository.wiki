@@ -2,7 +2,7 @@
 
 ### Windows PowerShell（管理者）起動する。
 ### セキュリティポリシーを変更する。
-まずは「*.ps1」ファイルを実行できる様にセキュリティポリシーを変更する。対象はこのプロセスのみ。
+まずは「*.ps1」ファイルを実行できる様にセキュリティポリシーを変更しましょう。対象はこのプロセスのみ。
 ```PowerShell
 PS > Get-ExecutionPolicy
 Restricted
@@ -13,10 +13,10 @@ PS > Set-ExecutionPolicy RemoteSigned -Scope Process
 で説明されているセキュリティ上の危険にさらされる可能性があります。実行ポリシーを変更しますか?
 [Y] はい(Y)  [A] すべて続行(A)  [N] いいえ(N)  [L] すべて無視(L)  [S] 中断(S)  [?] ヘルプ (既定値は "N"):
 ```
-ここは素直に`y`を入力する。
+ここは素直に`y`を入力しましょう。
 
 ### Providerをインストールする。
-まずは現状の確認。
+まずは現状を確認します。
 ```PowerShell
 PS > Find-PackageProvider
 
@@ -26,7 +26,17 @@ nuget は、https://onegetcdn.azureedge.net/providers/Microsoft.PackageManagemen
 PackageManagement で nuget を自動的にダウンロードしてインストールしますか?
 [Y] はい(Y)  [N] いいえ(N)  [S] 中断(S)  [?] ヘルプ (既定値は "Y"):
 ```
-`Provider`のインストールにも`nuget`なる`Provider`を使うみたいなので進めます。`y`、
+一旦`n`で終わらせましょう。
+```PowerShell
+Name                           Version          Source           Summary
+----                           -------          ------           -------
+nuget                          2.8.5.208        https://onege... NuGet provider for the OneGet meta-package manager
+psl                            1.0.0.210        https://onege... psl provider for the OneGet meta-package manager
+chocolatey                     2.8.5.130        https://onege... ChocolateyPrototype provider for the OneGet meta-pa...
+警告: 指定された PackageManagement プロバイダー 'NuGet' は使用できません。
+```
+とりあえず`nuget`なる`Provider`がないと何もできない様です。再度`Find-PackageProvider`を実行して、今度は`y`を入力します。
+
 ```PowerShell
 Name                           Version          Source           Summary
 ----                           -------          ------           -------
@@ -53,3 +63,8 @@ ChocoOneGet                    0.4.0            PSGallery        OneGet provider
 Chocolatier                    1.0.4            PSGallery        Package Management (OneGet) provider that facilitat...
 Pacman-Provider                0.0.1            PSGallery        Pacman provider enables installation of pacman pack...
 ```
+いきなりたくさん出てきました。
+
+
+
+
