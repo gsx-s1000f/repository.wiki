@@ -8,4 +8,4 @@ Welcome to the repository wiki!
 ### メモ
 [[PowerShell覚書]]
 
-[[PacageManagement]]
+[[PacageManagementを導入する]]
