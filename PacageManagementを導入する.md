@@ -1,7 +1,7 @@
-# PackageManagementのProviderをインストールする。
+## PackageManagementのProviderをインストールする。
 
-## Windows PowerShell（管理者）起動する。
-## セキュリティポリシーを変更する。
+### Windows PowerShell（管理者）起動する。
+### セキュリティポリシーを変更する。
 まずは「*.ps1」ファイルを実行できる様にセキュリティポリシーを変更しましょう。対象はこのプロセスのみ。
 ```PowerShell
 PS > Get-ExecutionPolicy
@@ -15,7 +15,7 @@ PS > Set-ExecutionPolicy RemoteSigned -Scope Process
 ```
 ここは素直に`y`を入力しましょう。
 
-## Providerをインストールする。
+### 現状のProviderを確認する。
 まずは現状を確認します。
 ```PowerShell
 PS > Find-PackageProvider
@@ -63,7 +63,68 @@ ChocoOneGet                    0.4.0            PSGallery        OneGet provider
 Chocolatier                    1.0.4            PSGallery        Package Management (OneGet) provider that facilitat...
 Pacman-Provider                0.0.1            PSGallery        Pacman provider enables installation of pacman pack...
 ```
-いきなりたくさん出てきました。
+いきなりたくさん出てきました。それでは実際にインストールされている`Provider`を見てみましょう。
+```PowerShell
+PS > Get-PackageProvider
+Name                     Version          DynamicOptions
+----                     -------          --------------
+msi                      3.0.0.0          AdditionalArguments
+msu                      3.0.0.0
+NuGet                    2.8.5.208        Destination, ExcludeVersion, Scope, SkipDependencies, Headers, FilterOnTag...
+PowerShellGet            1.0.0.1          PackageManagementProvider, Type, Scope, AllowClobber, SkipPublisherCheck, ...
+Programs                 3.0.0.0          IncludeWindowsInstaller, IncludeSystemComponent
+PS > Get-PackageSource                                                                               
+Name                             ProviderName     IsTrusted  Location
+----                             ------------     ---------  --------
+PSGallery                        PowerShellGet    False      https://www.powershellgallery.com/api/v2
+```
+こんな感じでした。
+
+### PackageProviderをインストールする。
+`chocolatey`と`ChocolateyGet`のどちらを使うか悩みましたが、とりあえず`ChocolateyGet`を使うことにしました。（ネットの評判では全社がダメだから後者。みたいに書いているところはありましたが、後者について語られているところが見当たらず…）
+```PowerShell
+PS > Find-PackageProvider ChocolateyGet
+
+Name                           Version          Source           Summary
+----                           -------          ------           -------
+ChocolateyGet                  1.0.0.1          PSGallery        An PowerShell OneGet provider that discovers packag...
+```
+しっかり見つけて来てくれました。では、見つけたプロバイダをインストールしましょう。
+```PowerShell
+PS > Find-PackageProvider ChocolateyGet | Install-PackageProvider
+
+パッケージは、信頼済みとマークされていないパッケージ ソースから取得されています。
+'PSGallery' からソフトウェアをアンインストールしますか?
+[Y] はい(Y)  [A] すべて続行(A)  [N] いいえ(N)  [L] すべて無視(L)  [S] 中断(S)  [?] ヘルプ (既定値は "N"):
+```
+なぜアンインストール？どこかのサイトでも見た気がするので、ここは`y`で進めます。
+```PowerShell
+
+Name                           Version          Source           Summary
+----                           -------          ------           -------
+ChocolateyGet                  1.0.0.1          PSGallery        An PowerShell OneGet provider that discovers packag...
+```
+インストール完了しました。もう一度確認して見ましょう。
+```PowerShell
+PS C:\WINDOWS\system32> Get-PackageProvider
+
+Name                     Version          DynamicOptions
+----                     -------          --------------
+ChocolateyGet            1.0.0.1          AdditionalArguments
+msi                      3.0.0.0          AdditionalArguments
+msu                      3.0.0.0
+NuGet                    2.8.5.208        Destination, ExcludeVersion, Scope, SkipDependencies, Headers, FilterOnTag...
+PowerShellGet            1.0.0.1          PackageManagementProvider, Type, Scope, AllowClobber, SkipPublisherCheck, ...
+Programs                 3.0.0.0          IncludeWindowsInstaller, IncludeSystemComponent
+
+
+PS C:\WINDOWS\system32> Get-PackageSource
+
+Name                             ProviderName     IsTrusted  Location
+----                             ------------     ---------  --------
+PSGallery                        PowerShellGet    False      https://www.powershellgallery.com/api/v2
+```
+あ…。`PackageSource`は増えないんですね…。
 
 
 
