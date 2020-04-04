@@ -125,15 +125,75 @@ Name                             ProviderName     IsTrusted  Location
 PSGallery                        PowerShellGet    False      https://www.powershellgallery.com/api/v2
 ```
 はい。`PackageProvider`が追加されました。あ…。`PackageSource`は増えないんですね…。
+###動作確認
+試しに動かしてみましょう。vscodeがあるか探してみます。
+```PowerShell
+PS > Find-Package vscode
+
+Choco.exe is required to continue
+ChocolateyGet is built on Choco.exe. Do you want ChocolateyGet to install Choco.exe from
+'https://chocolatey.org/install.ps1' now?
+[Y] はい(Y)  [N] いいえ(N)  [S] 中断(S)  [?] ヘルプ (既定値は "Y"): 
+```
+と。まだChocolateyGetのセットアップが終わっていなかった様です。`y`をおして`install`を終わらせましょう。
+```PowerShell
+
+Name                           Version          Source           Summary
+----                           -------          ------           -------
+vscode                         1.0              PSGallery        DSC resources for installing and managing Microsoft...
+vscode                         1.43.2           https://www.c...
+```
+と検索結果が表示されました。…ChocolateyGetちゃうやん…。
 
 ## 使ってみる。
 ### アプリケーションのインストール。
-それでは
+それではVisualStudioCodeをインストールしてみましょう。先ほどは
+```PowerShell
+PS > Find-Package VisualStudioCode                                                                   
+Name                           Version          Source           Summary
+----                           -------          ------           -------
+VisualStudioCode               1.23.1.20180730  https://www.c...
+```
+先ほどvscodeで検索した時と結果が違いますね…。取得元がわからないのでもう一度。
+```PowerShell
+PS > Find-Package vscode | Format-Table -AutoSize
+
+Name   Version Source                     Summary
+----   ------- ------                     -------
+vscode 1.43.2  https://www.chocolatey.org
+vscode 1.0     PSGallery                  DSC resources for installing and managing Microsoft Visual Studio Code editor
 
 
+PS > Find-Package VisualStudioCode | Format-Table -AutoSize                                          
+Name             Version         Source                     Summary
+----             -------         ------                     -------
+VisualStudioCode 1.23.1.20180730 https://www.chocolatey.org
+```
+vscodeで検索した方がバージョンが新しいですね…？本家のサイトで見てもこのバージョンみたいです。
+```PowerShell
+PS C:\WINDOWS\system32> Find-Package vscode | foreach-object{$_.Name + "," + $_.ProviderName + "," + $_.Version}        vscode,PowerShellGet,1.0
+vscode,ChocolateyGet,1.43.2
+```
+`Cocolatey`で見てみても`choco install vscode`なので間違いないでしょう。（ほんとに？）
+
+```PowerShell
+PS C:\WINDOWS\system32> Install-Package -ProviderName ChocolateyGet -name vscode                                        
+パッケージは、信頼済みとマークされていないパッケージ ソースから取得されています。
+'https://www.chocolatey.org' からソフトウェアをアンインストールしますか?
+[Y] はい(Y)  [A] すべて続行(A)  [N] いいえ(N)  [L] すべて無視(L)  [S] 中断(S)  [?] ヘルプ (既定値は "N"):
+```
+いつものやつですね。相変わらず「アンインストール」ですが。`y`で。
+```PowerShell
+Are you sure you want to perform this action?
+Installing package 'vscode'. By Installing you accept licenses for the package(s). The package possibly needs to run
+'chocolateyInstall.ps1'.
+[Y] はい(Y)  [N] いいえ(N)  [S] 中断(S)  [?] ヘルプ (既定値は "Y"):
+```
+今更引けんのじゃあ。`y`で。
 
 
-
+## 参考文献
+先人たちの御苦労を参考にさせていただきました。誠にありがとうございました。
 Windows 10でPackageManagement (OneGet) + Chocolateyでアプリ管理 https://rcmdnk.com/blog/2016/03/11/computer-windows-chocolatey-packagemanagement/
 PackageManagement＋ChocolateyGet によるパッケージ管理 https://qiita.com/akiakishitai/items/7921133d75e0dce6afa4
 WindowsのPackageManagementについての知見まとめ https://qiita.com/k_takashi0309/items/3992b8ee68c256202bcf
