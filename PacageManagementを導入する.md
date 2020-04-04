@@ -202,9 +202,10 @@ vscode                         v1.43.2          https://www.c...
 
 ## 参考文献
 先人たちの御苦労を参考にさせていただきました。誠にありがとうございました。
-Windows 10でPackageManagement (OneGet) + Chocolateyでアプリ管理 https://rcmdnk.com/blog/2016/03/11/computer-windows-chocolatey-packagemanagement/
-PackageManagement＋ChocolateyGet によるパッケージ管理 https://qiita.com/akiakishitai/items/7921133d75e0dce6afa4
-WindowsのPackageManagementについての知見まとめ https://qiita.com/k_takashi0309/items/3992b8ee68c256202bcf
-Windows10 PackageManagementの導入 https://qiita.com/icbmuma/items/ceb55a497efd934bab38
-PackageManagement に挑戦その２ https://hutoncallsme.azurewebsites.net/post/packagemanagement1
-PowerShellのPackageManagementでChocolateyGetを使う https://stuncloud.wordpress.com/2017/09/11/powershellget/
+* [Windows 10でPackageManagement (OneGet) + Chocolateyでアプリ管理](https://rcmdnk.com/blog/2016/03/11/computer-windows-chocolatey-packagemanagement/)
+* [PackageManagement＋ChocolateyGet によるパッケージ管理](https://qiita.com/akiakishitai/items/7921133d75e0dce6afa4)
+* [WindowsのPackageManagementについての知見まとめ](https://qiita.com/k_takashi0309/items/3992b8ee68c256202bcf)
+* [Windows10 PackageManagementの導入](https://qiita.com/icbmuma/items/ceb55a497efd934bab38)
+* [PackageManagement に挑戦その２](https://hutoncallsme.azurewebsites.net/post/packagemanagement1)
+* [PowerShellのPackageManagementでChocolateyGetを使う](https://stuncloud.wordpress.com/2017/09/11/powershellget/)
+
