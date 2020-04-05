@@ -2,9 +2,9 @@
 
 本家は[こちら](https://github.com/puppetlabs/bolt)ですね。
 
-## Puppet Boltをインストールする。
+# Puppet Boltをインストールする。
 今回は`PacageManagement`を使って`ChocolateyGet`で`Bolt`をインストールします。本家からインストーラをもらって来てもいいと思います。
-### ChocolateyGetからインストールする。
+## ChocolateyGetからインストールする。
 いつもの儀式。
 ```PowerShell
 PS > Set-ExecutionPolicy RemoteSigned -Scope Process
@@ -16,6 +16,7 @@ Name                           Version          Source           Summary
 ----                           -------          ------           -------
 puppet-bolt                    2.3.1            https://www.c...
 ```
+## Puppet Boltをインストールする。
 結果が一つしかないので一気にいっちゃいましょう。
 ```PowerShell
 PS C:\> Find-Package -ProviderName chocolateyget -Name *puppet-bolt* | Install-Package                                  
@@ -25,8 +26,8 @@ PS C:\> Find-Package -ProviderName chocolateyget -Name *puppet-bolt* | Install-P
 ```
 はい。`y`でしばらく待てばインストール完了です。
 
-## Boltを使ってみる。
-### ヘルプを見よう。
+# Boltを使ってみる。
+## ヘルプを見よう。
 まずはちゃんとインストールできている確認を含めてヘルプを見てみます。
 ```PowerShell
 PS C:\> bolt -h                                                                                                         NAME
