@@ -204,7 +204,9 @@ vscode                         v1.43.2          https://www.c...
 
 ## アプリケーションを更新する
 これが参考になるのかな？調査中…。
-[Update-Package (Visual Studio パッケージ マネージャー コンソール)](https://docs.microsoft.com/ja-jp/nuget/reference/ps-reference/ps-ref-update-package)
+
+
+[PowerShell 参照](https://docs.microsoft.com/ja-jp/nuget/reference/powershell-reference)
 
 
 
