@@ -1,7 +1,8 @@
-## PackageManagementのProviderをインストールする。
+# PackageManagementのProviderをインストールする。
 
-### Windows PowerShell（管理者）起動する。
-### セキュリティポリシーを変更する。
+## Windows PowerShell（管理者）起動する。
+`ミ田＋X`を押して、`Windows PowerShell（管理者）`を起動します。
+## セキュリティポリシーを変更する。
 まずは「*.ps1」ファイルを実行できる様にセキュリティポリシーを変更しましょう。対象はこのプロセスのみ。
 ```PowerShell
 PS > Get-ExecutionPolicy
@@ -15,7 +16,7 @@ PS > Set-ExecutionPolicy RemoteSigned -Scope Process
 ```
 ここは素直に`y`を入力しましょう。
 
-### 現状のProviderを確認する。
+## 現状のProviderを確認する。
 まずは繋げられるプロバイダを確認します。
 ```PowerShell
 PS > Find-PackageProvider
@@ -80,7 +81,7 @@ PSGallery                        PowerShellGet    False      https://www.powersh
 ```
 こんな感じでした。
 
-### PackageProviderをインストールする。
+## PackageProviderをインストールする。
 `chocolatey`と`ChocolateyGet`のどちらを使うか悩みましたが、とりあえず`ChocolateyGet`を使うことにしました。（ネットの評判では全社がダメだから後者。みたいに書いているところはありましたが、後者について語られているところが見当たらず…）
 ```PowerShell
 PS > Find-PackageProvider ChocolateyGet
@@ -125,7 +126,8 @@ Name                             ProviderName     IsTrusted  Location
 PSGallery                        PowerShellGet    False      https://www.powershellgallery.com/api/v2
 ```
 はい。`PackageProvider`が追加されました。あ…。`PackageSource`は増えないんですね…。
-###動作確認
+
+## 動作確認
 試しに動かしてみましょう。vscodeがあるか探してみます。
 ```PowerShell
 PS > Find-Package vscode
@@ -145,8 +147,8 @@ vscode                         1.43.2           https://www.c...
 ```
 と検索結果が表示されました。…ChocolateyGetちゃうやん…。
 
-## アプリケーションをインストールする。
-### インストールするアプリを探す。
+# アプリケーションをインストールする。
+## インストールするアプリを探す。
 それではVisualStudioCodeをインストールしてみましょう。先ほどは
 ```PowerShell
 PS > Find-Package VisualStudioCode                                                                   
@@ -176,7 +178,7 @@ vscode,ChocolateyGet,1.43.2
 ```
 `Cocolatey`で見てみても`choco install vscode`なので間違いないでしょう。（ほんとに？）
 
-### アプリケーションをインストールする。
+## アプリケーションをインストールする。
 目標が定まったのでインストールを実行します。
 ```PowerShell
 PS > Install-Package -ProviderName ChocolateyGet -name vscode                                        
@@ -202,7 +204,7 @@ vscode                         v1.43.2          https://www.c...
 
 
 
-## 参考文献
+# 参考文献
 先人たちの御苦労を参考にさせていただきました。誠にありがとうございました。
 * [Windows 10でPackageManagement (OneGet) + Chocolateyでアプリ管理](https://rcmdnk.com/blog/2016/03/11/computer-windows-chocolatey-packagemanagement/)
 * [PackageManagement＋ChocolateyGet によるパッケージ管理](https://qiita.com/akiakishitai/items/7921133d75e0dce6afa4)
