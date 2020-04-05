@@ -3,18 +3,25 @@
 本家は[こちら](https://github.com/puppetlabs/bolt)ですね。
 
 ## Puppet Boltをインストールする。
-### ChocolateyGetでパッケージを探す。
-`PacageManagement`を使って`ChocolateyGet`で`Bolt`を探してみます。本家サイトからMSIとかのインストーラーで入れた方が手っ取り早いと言えば手っ取り早いのですが。
+今回は`PacageManagement`を使って`ChocolateyGet`で`Bolt`をインストールします。本家からインストーラをもらって来てもいいと思います。
+### ChocolateyGetからインストールする。
+いつもの儀式。
 ```PowerShell
 PS > Set-ExecutionPolicy RemoteSigned -Scope Process
-PS > Find-Package -ProviderName chocolateyget -Name *puppet*
+```
+`Puppet-bolt`を探します。
+```PowerShell
+PS > find-package -ProviderName chocolateyget -Name *puppet-bolt*                                                    
 Name                           Version          Source           Summary
 ----                           -------          ------           -------
-puppet                         3.8.7            https://www.c...
-puppet-agent.portable          1.10.4           https://www.c...
-vscode-puppet                  0.25.2           https://www.c...
 puppet-bolt                    2.3.1            https://www.c...
-puppet-agent                   6.14.0           https://www.c...
-poshpuppetreports              0.9.55           https://www.c...
 ```
-ありました。`puppet-bolt                    2.3.1            https://www.c...`ですね。
+結果が一つしかないので一気にいっちゃいましょう。
+```PowerShell
+PS C:\> Find-Package -ProviderName chocolateyget -Name *puppet-bolt* | Install-Package                                  
+パッケージは、信頼済みとマークされていないパッケージ ソースから取得されています。
+'https://www.chocolatey.org' からソフトウェアをアンインストールしますか?
+[Y] はい(Y)  [A] すべて続行(A)  [N] いいえ(N)  [L] すべて無視(L)  [S] 中断(S)  [?] ヘルプ (既定値は "N"):  
+```
+はい。`y`で。
+
