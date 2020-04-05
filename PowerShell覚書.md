@@ -1,4 +1,4 @@
-## PowerShellのバージョンを確認する。
+# PowerShellのバージョンを確認する。
 
 ```PowerShell
 PS > $PSVersionTable
