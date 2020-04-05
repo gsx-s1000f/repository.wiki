@@ -23,5 +23,49 @@ PS C:\> Find-Package -ProviderName chocolateyget -Name *puppet-bolt* | Install-P
 'https://www.chocolatey.org' からソフトウェアをアンインストールしますか?
 [Y] はい(Y)  [A] すべて続行(A)  [N] いいえ(N)  [L] すべて無視(L)  [S] 中断(S)  [?] ヘルプ (既定値は "N"):  
 ```
-はい。`y`で。
+はい。`y`でしばらく待てばインストール完了です。
 
+## Boltを使ってみる。
+### ヘルプを見よう。
+まずはちゃんとインストールできている確認を含めてヘルプを見てみます。
+```PowerShell
+PS C:\> bolt -h                                                                                                         NAME
+    bolt
+
+USAGE
+    bolt <subcommand> [action] [options]
+
+DESCRIPTION
+    Bolt is an orchestration tool that automates the manual work it takes to
+    maintain your infrastructure.
+
+SUBCOMMANDS
+    apply             Apply Puppet manifest code
+    command           Run a command remotely
+    file              Upload a local file or directory
+    group             Show the list of groups in the inventory
+    inventory         Show the list of targets an action would run on
+    plan              Convert, show, and run Bolt plans
+    project           Create and migrate Bolt projects
+    puppetfile        Install and list modules and generate type references
+    script            Upload a local script and run it remotely
+    secret            Create encryption keys and encrypt and decrypt values
+    task              Show and run Bolt tasks
+
+GLOBAL OPTIONS
+    -h, --help                       Display help
+        --version                    Display the version
+        --debug                      Display deb
+```
+
+
+
+
+## 参考文献
+偉大なる先人の歩みの後に私は立っています。
+
+* [Puppetが開発した新たな構成管理ツール「Bolt」を使ってみる](https://knowledge.sakura.ad.jp/22188/)
+* 
+`SUBCOMMANDS`まで入力してから -h or --help で詳細が見られるみたいです。
+
+### ちょっとずつ色々試してみるつもり。
