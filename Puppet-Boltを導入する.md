@@ -68,4 +68,5 @@ GLOBAL OPTIONS
 
 * [Puppetが開発した新たな構成管理ツール「Bolt」を使ってみる](https://knowledge.sakura.ad.jp/22188/)
 * [[Bolt] エージェントレスなインフラ自動化ツール「Puppet Bolt」かんたんチュートリアル](https://tekunabe.hatenablog.jp/entry/2018/12/20/bolt_intro)
+* [Bolt Hands-on Lab](https://puppetlabs.github.io/bolt/)
 
