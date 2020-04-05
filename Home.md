@@ -9,3 +9,5 @@ Welcome to the repository wiki!
 [[PowerShell覚書]]
 
 [[PacageManagementを導入する]]
+
+[[PuppetBoltを導入する]]
