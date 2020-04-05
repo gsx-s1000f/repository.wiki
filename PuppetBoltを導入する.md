@@ -57,15 +57,14 @@ GLOBAL OPTIONS
         --version                    Display the version
         --debug                      Display deb
 ```
+`SUBCOMMANDS`まで入力してから -h or --help で詳細が見られるみたいです。
 
-
+### ちょっとずつ色々試してみるつもり。
 
 
 ## 参考文献
 偉大なる先人の歩みの後に私は立っています。
 
 * [Puppetが開発した新たな構成管理ツール「Bolt」を使ってみる](https://knowledge.sakura.ad.jp/22188/)
-* 
-`SUBCOMMANDS`まで入力してから -h or --help で詳細が見られるみたいです。
+* [[Bolt] エージェントレスなインフラ自動化ツール「Puppet Bolt」かんたんチュートリアル](https://tekunabe.hatenablog.jp/entry/2018/12/20/bolt_intro)
 
-### ちょっとずつ色々試してみるつもり。
