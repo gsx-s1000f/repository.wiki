@@ -4,7 +4,7 @@ Welcome to the repository wiki!
 
 [[PowerShell覚書]]
 
-[[PackageManagementのProviderをインストールする。]]
+[[PacageManagementを導入してCUIからアプリケーションをインストールする。]]
 
 [[Puppet Boltを導入する]]
 
