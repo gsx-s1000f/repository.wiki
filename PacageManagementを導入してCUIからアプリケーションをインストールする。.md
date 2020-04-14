@@ -107,7 +107,7 @@ ChocolateyGet                  1.0.0.1          PSGallery        An PowerShell O
 ```
 インストール完了しました。もう一度確認して見ましょう。
 ```PowerShell
-PS C:\WINDOWS\system32> Get-PackageProvider
+PS > Get-PackageProvider
 
 Name                     Version          DynamicOptions
 ----                     -------          --------------
@@ -119,7 +119,7 @@ PowerShellGet            1.0.0.1          PackageManagementProvider, Type, Scope
 Programs                 3.0.0.0          IncludeWindowsInstaller, IncludeSystemComponent
 
 
-PS C:\WINDOWS\system32> Get-PackageSource
+PS > Get-PackageSource
 
 Name                             ProviderName     IsTrusted  Location
 ----                             ------------     ---------  --------
@@ -173,7 +173,7 @@ VisualStudioCode 1.23.1.20180730 https://www.chocolatey.org
 ```
 vscodeで検索した方がバージョンが新しいですね…？本家のサイトで見てもこのバージョンみたいです。
 ```PowerShell
-PS C:\WINDOWS\system32> Find-Package vscode | foreach-object{$_.Name + "," + $_.ProviderName + "," + $_.Version}        vscode,PowerShellGet,1.0
+PS > Find-Package vscode | foreach-object{$_.Name + "," + $_.ProviderName + "," + $_.Version}        vscode,PowerShellGet,1.0
 vscode,ChocolateyGet,1.43.2
 ```
 `Cocolatey`で見てみても`choco install vscode`なので間違いないでしょう。（ほんとに？）
